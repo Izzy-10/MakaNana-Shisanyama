@@ -1,40 +1,42 @@
+[README.md](https://github.com/user-attachments/files/36749917/README.md)
 # Maka Nana Shisanyama: Firebase setup
 
-Customers order. Orders go to the Maka Nana portal. Only Maka Nana staff can confirm payment, mark done or cancel.
+Customers order. Orders go to the Maka Nana portal. Only Maka Nana staff confirm payment, mark done or cancel.
 
-## 1. Create the project
-1. Go to https://console.firebase.google.com and click **Add project**. Name it `maka-nana`.
-2. **Build > Authentication > Get started > Sign-in method**. Turn on **Anonymous** and **Email/Password**.
-3. **Authentication > Users > Add user**. Add Maka Nana's email and a strong password. Do this first.
-4. **Build > Firestore Database > Create database**. Choose production mode. Pick `africa-south1` (Johannesburg) if offered.
+## Files
+- `public/index.html`: the customer website (English and isiZulu) with the staff portal.
+- `public/driver.html`: the driver portal and dispatch board.
+- `firestore.rules`: security rules. Publish them in Firebase > Firestore > Rules.
 
-## 2. Connect the app
-1. **Project settings (gear) > Your apps > Web (`</>`)**. Register the app and copy the `firebaseConfig`.
-2. Open `public/index.html`. Find `FIREBASE_CONFIG` near the bottom and paste your values.
-3. In the same file, set `ADMIN_EMAILS` to Maka Nana's staff email.
-4. Open `firestore.rules`, change `makanana@example.com` to the same email.
-
-## 3. Publish the rules
-Firestore > **Rules** tab: paste the contents of `firestore.rules` and click **Publish**.
-
-## 4. Deploy
-Firebase Hosting:
+## Deploy
 ```
-npm install -g firebase-tools
 firebase login
-firebase init hosting firestore   # use existing project, keep public/ and firestore.rules, do NOT overwrite
-firebase deploy
+firebase use africa-south1
+firebase deploy --only hosting,firestore:rules
 ```
-Or upload the `public` folder to Vercel (it is a plain static site).
+Or upload the `public` folder to your host (cPanel `public_html`).
 
-## 5. Test
-1. Open the site on a phone. Choose a meal, pick "I'm at the shisanyama", send the order.
-2. On another device tap **Staff login** at the bottom, sign in, then open the portal.
-3. The order appears with a beep. Tap **Confirm payment**. The customer screen updates.
-4. Portal > **Menu stock** > mark an item sold out. Customers see it greyed out.
+## Staff emails
+Set the same emails in `ADMIN_EMAILS` (index.html and driver.html) and in `firestore.rules`.
+
+## Driver portal (driver.html)
+Open `https://YOUR-SITE/driver.html`.
+1. Publish the new `firestore.rules`.
+2. Staff sign in on `driver.html`. Open **Drivers** and add the driver's name, email and WhatsApp number.
+3. In Firebase > Authentication > Users > Add user, create the same email with a password and give it to the driver.
+4. Staff: **+ New delivery**, then **Send to drivers**. Drivers with the page open hear a beep. Staff can also tap the WhatsApp buttons.
+5. The driver accepts and gets a 4-digit code. He goes to Maka Nana and says it. Staff types it under **In progress** and taps **Verify and hand over**.
+6. The driver taps **Mark as delivered**. Staff see every step with times.
+
+## How deliveries flow (linked)
+1. A customer chooses **Deliver to me** and sends the order. It appears in the Maka Nana portal under **Waiting for payment** with the address.
+2. Staff tap **Send to drivers** and enter the delivery fee. Drivers get a beep, and staff can WhatsApp them from driver.html.
+3. A driver accepts and gets a 4-digit code. He tells it to Maka Nana.
+4. Staff open the portal **Deliveries** tab, type the code and tap **Verify and hand over**.
+5. The driver taps **Mark as delivered** on driver.html.
+6. The customer's tracking screen updates at each step. For this, a staff member must have the portal open.
 
 ## Security notes
-- Staff access is checked by the Firestore rules, not by the page. Keep `ADMIN_EMAILS` and the rules email the same.
-- Keep the staff password private. Add another staff email by adding it to both lists.
-- Turn on **App Check** (Build > App Check) before launch to cut spam orders.
-- Replace the placeholder menu prices in `public/index.html` (the `MENU` object).
+- Staff access is checked by the Firestore rules, not the page.
+- Customer name, phone and address are in a separate collection that only staff and the accepting driver can read.
+- Add authorized domains in Authentication > Settings after you connect your domain.
