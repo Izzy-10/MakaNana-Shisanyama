@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maka Nana Drivers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0a0807;--card:#15110e;--line:#3a2c14;--gold:#e8a317;--red:#b3121a;--text:#f4efe6;--mute:#a99f90;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.45 Barlow,system-ui,sans-serif;background-image:radial-gradient(900px 300px at 50% -80px,#4a1a0a 0,transparent 70%)}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;margin:0}
+.top{background:#fff;color:#000;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.top b{font:700 22px Georgia,serif;display:block;line-height:1}.top small{font:600 10px Barlow;letter-spacing:.3em}
+.top button{background:#fff;color:#000;border:1px solid #000;border-radius:8px;padding:8px 12px;font:600 14px Barlow;cursor:pointer}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 60px}
+.hide{display:none!important}
+h2{font-size:28px;color:var(--gold);margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font-size:26px}
+.price{color:var(--gold);font-weight:700;white-space:nowrap}
+.note{color:var(--mute);font-size:14px;margin:6px 0}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--gold);border-radius:99px;font-size:12px;font-weight:700;color:var(--gold)}
+.code{font:400 64px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.15em;color:#fff;text-align:center;margin:8px 0;background:#000;border:2px dashed var(--gold);border-radius:12px;padding:10px}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:14px;color:var(--mute)}
+input,select,textarea{width:100%;background:#0d0a08;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:400 16px Barlow}
+button.b,a.b{display:inline-block;background:var(--gold);color:#000;border:0;border-radius:10px;padding:12px 16px;font:700 16px Barlow;cursor:pointer;text-decoration:none;text-align:center}
+button.b.g,a.b.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+button.b.r{background:transparent;color:#ff7a80;border:1px solid #ff7a80}
+button.b.w{width:100%;margin-top:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.err{color:#ff7a80;font-size:14px;min-height:20px;margin-top:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.tabs button{flex:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 14px Barlow;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#000;border-color:var(--gold)}
+.tl{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.tl li{padding:2px 0}.tl b{color:var(--text)}
+.detail{background:#0d0a08;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;font-size:15px}
+.big{font:400 56px/1 'Bebas Neue',Impact,sans-serif;color:#fff}
+details.f{margin:14px 0}details.f summary{cursor:pointer;font:600 16px Barlow;color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div><b>Maka Nana</b><small>DRIVERS</small></div><div><span id="who" style="font-size:13px;margin-right:8px"></span><button id="out" class="hide">Sign out</button></div></div>
+<div class="wrap">
+
+<div id="login">
+ <h2>Driver login</h2>
+ <div class="card">
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+  <div class="err" id="loginErr" role="alert"></div>
+  <button class="b w" id="go">Sign in</button>
+  <p class="note">Your email must be added by Maka Nana first. Forgot your password? Ask Maka Nana to reset it.</p>
+ </div>
+</div>
+
+<div id="app" class="hide"></div>
+<p class="note" style="text-align:center;margin-top:34px">© <span id="yr">2026</span> Maka Nana Shisanyama. All rights reserved.<br>Made by <a href="https://izzy-10.github.io" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Izzy</a></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var FIREBASE_CONFIG={apiKey:"AIzaSyDPf7yYutmgGzniMhJtaMZ706lw0hYK-h8",authDomain:"africa-south1.firebaseapp.com",projectId:"africa-south1",storageBucket:"africa-south1.firebasestorage.app",messagingSenderId:"832244959937",appId:"1:832244959937:web:fe91e659c43034ed392240",measurementId:"G-L77HTT48DE"};
+var ADMIN_EMAILS=["ndwandwesebenzile200@gmail.com","sizwescelimpilo5@gmail.com"];
+
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function R(n){return "R"+Number(n||0)}
+function ft(t){return t?new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):""}
+function waNum(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="27"+p.slice(1);return p}
+function beep(){try{var c=new(window.AudioContext||window.webkitAudioContext)(),g=c.createGain();g.gain.value=1;g.connect(c.destination);[0,.35,.7].forEach(function(t){var o=c.createOscillator();o.type="square";o.frequency.value=988;o.connect(g);o.start(c.currentTime+t);o.stop(c.currentTime+t+.25)});setTimeout(function(){c.close()},1400)}catch(e){}}
+var fs=null,auth=null,ME=null,ROLE=null,DRV=null,unsubs=[],priv={},seen={},ready={};
+var openL={},mine={},dels={},drvs={},tab="new",NAMES={new:"New",open:"With drivers",prog:"In progress",done:"Done"};
+function ids(o){return Object.keys(o)}
+function show(w){$("login").classList.toggle("hide",w!=="login");$("app").classList.toggle("hide",w!=="app");$("out").classList.toggle("hide",w!=="app")}
+
+try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();fs=firebase.firestore()}catch(e){$("loginErr").textContent="Could not start. Check your internet and reload."}
+if(auth)auth.onAuthStateChanged(onAuth);
+function onAuth(u){
+ unsubs.forEach(function(f){try{f()}catch(e){}});unsubs=[];openL={};mine={};dels={};drvs={};priv={};ready={};ROLE=null;DRV=null;
+ $("who").textContent="";
+ if(!u||u.isAnonymous){show("login");return}
+ ME=u;var em=(u.email||"").toLowerCase();
+ if(ADMIN_EMAILS.indexOf(em)>-1){ROLE="staff";$("who").textContent="Maka Nana";show("app");startStaff();return}
+ fs.doc("drivers/"+em).get().then(function(d){
+  if(d.exists&&d.data().active!==false){ROLE="driver";DRV=d.data();$("who").textContent=DRV.name||em;show("app");startDriver()}
+  else{show("login");$("loginErr").textContent="This email is not registered as a driver. Ask Maka Nana.";auth.signOut()}
+ }).catch(function(){show("login");$("loginErr").textContent="Could not check your driver account. Try again.";auth.signOut()});
+}
+$("go").onclick=function(){
+ $("loginErr").textContent="";
+ if(!auth){return}
+ auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(function(){$("pw").value=""}).catch(function(){$("loginErr").textContent="Wrong email or password."});
+};
+$("out").onclick=function(){if(auth)auth.signOut()};
+
+/* ================= DRIVER ================= */
+function startDriver(){
+ unsubs.push(fs.collection("deliveries").where("status","==","open").onSnapshot(function(q){
+  var n=0;openL={};q.docs.forEach(function(x){openL[x.id]=x.data();if(!seen["o"+x.id]){seen["o"+x.id]=1;if(ready.o)n++}});
+  ready.o=true;if(n)beep();renderDriver()},function(){}));
+ unsubs.push(fs.collection("deliveries").where("driverId","==",ME.uid).onSnapshot(function(q){
+  mine={};q.docs.forEach(function(x){mine[x.id]=x.data()});
+  ids(mine).forEach(function(id){var s=mine[id].status;if((s==="accepted"||s==="collected")&&priv[id]===undefined){priv[id]=null;
+   fs.doc("deliveryPrivate/"+id).get().then(function(d){priv[id]=d.exists?d.data():{};renderDriver()}).catch(function(){priv[id]={}})}});
+  renderDriver()},function(){}));
+}
+function renderDriver(){
+ if(ROLE!=="driver")return;
+ var act=ids(mine).filter(function(id){var s=mine[id].status;return s==="accepted"||s==="collected"});
+ var ol=ids(openL).sort(function(a,b){return (openL[a].openedAt||0)-(openL[b].openedAt||0)});
+ var done=ids(mine).filter(function(id){return mine[id].status==="delivered"&&mine[id].deliveredAt>Date.now()-864e5}).sort(function(a,b){return mine[b].deliveredAt-mine[a].deliveredAt});
+ var h='<h2>My delivery</h2>';
+ h+=act.length?act.map(myCard).join(""):'<p class="note">No active delivery. Accept one below.</p>';
+ h+='<h2>Available ('+ol.length+')</h2>';
+ h+=ol.length?ol.map(function(id){var d=openL[id];return '<div class="card"><div class="row"><h3>'+esc(d.no)+'</h3><span class="price">Fee '+R(d.fee)+'</span></div><p>'+esc(d.items)+'</p><p class="note">Area: '+esc(d.area||"Durban")+' · Order total '+R(d.total)+'</p><button class="b w" data-act="accept" data-id="'+esc(id)+'">Accept this delivery</button></div>'}).join(""):'<p class="note">Nothing waiting. You will hear a beep when a new delivery arrives. Keep this page open.</p>';
+ h+='<h2>Delivered (last 24h)</h2>'+(done.length?done.map(function(id){var d=mine[id];return '<div class="card"><div class="row"><b>'+esc(d.no)+'</b><span class="note">'+ft(d.deliveredAt)+'</span></div></div>'}).join(""):'<p class="note">None yet.</p>');
+ document.title=(ol.length?"("+ol.length+") ":"")+"Maka Nana Drivers";
+ setApp(h);
+}
+function myCard(id){
+ var d=mine[id],p=priv[id]||{},acc=d.status==="accepted";
+ var s='<div class="card"><div class="row"><h3>'+esc(d.no)+'</h3><span class="pill">'+(acc?"Go to Maka Nana":"Deliver now")+'</span></div><p>'+esc(d.items)+'</p><p class="note">Order total '+R(d.total)+' · Fee '+R(d.fee)+'</p>';
+ if(acc)s+='<p class="note">Say this code to Maka Nana to collect the food:</p><div class="code">'+esc(d.code)+'</div>';
+ s+='<div class="detail">'+(priv[id]===null||priv[id]===undefined?'Loading customer details…':'<b>'+esc(p.name||"Customer")+'</b><br>'+(p.phone?'<a style="color:var(--gold)" href="tel:'+esc(p.phone)+'">'+esc(p.phone)+'</a><br>':'')+esc(p.address||"")+(p.address?'<div class="acts"><a class="b g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.address)+'">Open in Maps</a></div>':''))+'</div>';
+ s+='<ul class="tl"><li>Accepted <b>'+ft(d.acceptedAt)+'</b></li>'+(d.collectedAt?'<li>Collected <b>'+ft(d.collectedAt)+'</b></li>':'')+'</ul>';
+ s+=acc?'<div class="acts"><button class="b r" data-act="release" data-id="'+esc(id)+'">Release this delivery</button></div>':'<button class="b w" data-act="deliver" data-id="'+esc(id)+'">Mark as delivered</button>';
+ return s+'</div>';
+}
+
+/* ================= STAFF ================= */
+function startStaff(){
+ unsubs.push(fs.collection("deliveries").onSnapshot(function(q){
+  var chg=false;dels={};
+  q.docs.forEach(function(x){var d=x.data();dels[x.id]=d;var k=x.id+d.status;if(!seen[k]){seen[k]=1;if(ready.d&&(d.status==="accepted"||d.status==="collected"||d.status==="delivered"))chg=true}});
+  ready.d=true;if(chg)beep();renderStaff()},function(){}));
+ unsubs.push(fs.collection("drivers").onSnapshot(function(q){drvs={};q.docs.forEach(function(x){drvs[x.id]=x.data()});renderStaff()},function(){}));
+}
+function grp(d){var s=d.status;return s==="new"?"new":s==="open"?"open":(s==="accepted"||s==="collected")?"prog":"done"}
+function getPriv(id){if(priv[id]===undefined){priv[id]=null;fs.doc("deliveryPrivate/"+id).get().then(function(d){priv[id]=d.exists?d.data():{};renderStaff()}).catch(function(){priv[id]={}})}return priv[id]}
+function tlHtml(d){var a=[["Created",d.createdAt],["Sent to drivers",d.openedAt],["Accepted"+(d.driverName?" by "+d.driverName:""),d.acceptedAt],["Collected",d.collectedAt],["Delivered",d.deliveredAt]].filter(function(x){return x[1]});return '<ul class="tl">'+a.map(function(x){return '<li>'+esc(x[0])+' <b>'+ft(x[1])+'</b></li>'}).join("")+'</ul>'}
+function staffCard(id){
+ var d=dels[id],p=getPriv(id)||{},g=grp(d);
+ var s='<div class="card"><div class="row"><h3>'+esc(d.no)+'</h3><span class="pill">'+esc(({new:"New",open:"With drivers",accepted:"Accepted",collected:"Collected",delivered:"Delivered",cancelled:"Cancelled"})[d.status]||d.status)+'</span></div>';
+ s+='<p>'+esc(d.items)+'</p><p class="note">Total '+R(d.total)+' · Fee '+R(d.fee)+' · Area: '+esc(d.area||"")+'</p>';
+ s+='<div class="detail"><b>'+esc(p.name||"…")+'</b> · '+esc(p.phone||"")+'<br>'+esc(p.address||"")+'</div>'+tlHtml(d);
+ if(d.status==="new")s+='<div class="acts"><button class="b" data-act="send" data-id="'+esc(id)+'">Send to drivers</button><button class="b r" data-act="cancel" data-id="'+esc(id)+'">Cancel</button></div>';
+ if(d.status==="open"){
+  var msg=encodeURIComponent("New Maka Nana delivery "+d.no+" is ready. Open the driver app to accept: "+location.origin+location.pathname);
+  var btns=ids(drvs).filter(function(e){return drvs[e].active!==false&&drvs[e].phone}).map(function(e){return '<a class="b g" target="_blank" rel="noopener" href="https://wa.me/'+waNum(drvs[e].phone)+'?text='+msg+'">WhatsApp '+esc(drvs[e].name||e)+'</a>'}).join("");
+  s+='<p class="note" style="margin-top:10px">Waiting for a driver. Drivers with the app open hear a beep. You can also ping them:</p><div class="acts">'+(btns||'<span class="note">Add driver phone numbers below to get WhatsApp buttons.</span>')+'</div><div class="acts"><button class="b r" data-act="cancel" data-id="'+esc(id)+'">Cancel</button></div>';
+ }
+ if(d.status==="accepted")s+='<label for="vc_'+esc(id)+'">Driver '+esc(d.driverName||"")+' says the code is:</label><input id="vc_'+esc(id)+'" inputmode="numeric" maxlength="4" placeholder="4-digit code"><div class="err" id="ve_'+esc(id)+'"></div><div class="acts"><button class="b" data-act="verify" data-id="'+esc(id)+'">Verify and hand over</button><button class="b r" data-act="cancel" data-id="'+esc(id)+'">Cancel</button></div>';
+ if(d.status==="collected")s+='<p class="note" style="margin-top:8px">Out for delivery with '+esc(d.driverName||"driver")+'.</p>';
+ return s+'</div>';
+}
+function renderStaff(){
+ if(ROLE!=="staff")return;
+ var ae=document.activeElement;if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&$("app").contains(ae))return;
+ var cnt={new:0,open:0,prog:0,done:0};ids(dels).forEach(function(id){cnt[grp(dels[id])]++});
+ var h='<h2>Dispatch</h2><div class="tabs">'+Object.keys(NAMES).map(function(k){return '<button data-tab="'+k+'" aria-pressed="'+(k===tab)+'">'+NAMES[k]+' ('+cnt[k]+')</button>'}).join("")+'</div>';
+ var l=ids(dels).filter(function(id){return grp(dels[id])===tab}).sort(function(a,b){return (dels[b].createdAt||0)-(dels[a].createdAt||0)});
+ h+=l.length?l.map(staffCard).join(""):'<p class="note">Nothing here.</p>';
+ h+='<details class="f"><summary>+ New delivery</summary><div class="card">'+
+ '<label for="n_name">Customer name</label><input id="n_name"><label for="n_phone">Customer phone</label><input id="n_phone" type="tel" inputmode="tel"><label for="n_addr">Full address</label><textarea id="n_addr" rows="2"></textarea><label for="n_area">Area (drivers see this before accepting)</label><input id="n_area" placeholder="e.g. Berea"><label for="n_items">Order</label><input id="n_items" placeholder="e.g. 2 x Plate 3 (Rice)"><label for="n_total">Order total (R)</label><input id="n_total" type="number" inputmode="decimal"><label for="n_fee">Delivery fee (R)</label><input id="n_fee" type="number" inputmode="decimal" value="70"><div class="err" id="n_err"></div><button class="b w" data-act="create">Create delivery</button></div></details>';
+ h+='<details class="f"><summary>Drivers ('+ids(drvs).length+')</summary><div class="card">'+
+ (ids(drvs).map(function(e){var v=drvs[e];return '<div class="row" style="margin-bottom:8px"><span>'+esc(v.name||"")+'<br><span class="note">'+esc(e)+' · '+esc(v.phone||"")+'</span></span><button class="b r" data-act="rmdrv" data-id="'+esc(e)+'">Remove</button></div>'}).join("")||'<p class="note">No drivers yet.</p>')+
+ '<label for="d_name">Driver name</label><input id="d_name"><label for="d_email">Driver email (their login)</label><input id="d_email" type="email"><label for="d_phone">WhatsApp number</label><input id="d_phone" type="tel" inputmode="tel"><div class="err" id="d_err"></div><button class="b w" data-act="adddrv">Add driver</button><p class="note">Then create the same email and a password in Firebase → Authentication → Users → Add user.</p></div></details>';
+ setApp(h);
+}
+
+/* ================= shared render + actions ================= */
+var lastH="";
+$("yr").textContent=new Date().getFullYear();
+function setApp(h){
+ if(h===lastH)return;lastH=h;var A=$("app"),vals={},open=[];
+ Array.prototype.forEach.call(A.querySelectorAll("input,textarea"),function(i){if(i.id)vals[i.id]=i.value});
+ Array.prototype.forEach.call(A.querySelectorAll("details"),function(d,i){if(d.open)open.push(i)});
+ A.innerHTML=h;
+ Object.keys(vals).forEach(function(k){var el=$(k);if(el&&vals[k]!=="")el.value=vals[k]});
+ Array.prototype.forEach.call(A.querySelectorAll("details"),function(d,i){if(open.indexOf(i)>-1)d.open=true});
+}
+$("app").onclick=function(e){
+ var t=e.target.closest("button");if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;lastH="";renderStaff();return}
+ var a=t.dataset.act,id=t.dataset.id;if(!a)return;
+ var D=fs.collection("deliveries");
+ if(a==="accept"){t.disabled=true;
+  D.doc(id).update({status:"accepted",driverId:ME.uid,driverName:DRV.name||ME.email,acceptedAt:Date.now(),code:String(Math.floor(1000+Math.random()*9000))}).catch(function(){alert("Someone else already accepted this delivery.");t.disabled=false})}
+ else if(a==="release"){D.doc(id).update({status:"open",driverId:"",driverName:"",acceptedAt:0,code:""}).catch(function(){})}
+ else if(a==="deliver"){t.disabled=true;D.doc(id).update({status:"delivered",deliveredAt:Date.now()}).catch(function(){t.disabled=false;alert("Could not update. Try again.")})}
+ else if(a==="send"){D.doc(id).update({status:"open",openedAt:Date.now()})}
+ else if(a==="cancel"){if(confirm("Cancel this delivery?"))D.doc(id).update({status:"cancelled"})}
+ else if(a==="verify"){
+  var v=($("vc_"+id).value||"").trim(),d=dels[id];
+  if(v&&d&&v===String(d.code))D.doc(id).update({status:"collected",collectedAt:Date.now()});
+  else $("ve_"+id).textContent="Wrong code. Ask the driver to check the app."}
+ else if(a==="create"){
+  var n=$("n_name").value.trim(),ph=$("n_phone").value.trim(),ad=$("n_addr").value.trim(),it=$("n_items").value.trim();
+  if(!n||!ad||!it){$("n_err").textContent="Fill in name, address and order.";return}
+  var ref=D.doc(),no="D-"+Math.floor(1000+Math.random()*9000),b=fs.batch();
+  b.set(ref,{no:no,items:it,area:$("n_area").value.trim(),total:Number($("n_total").value)||0,fee:Number($("n_fee").value)||0,status:"new",createdAt:Date.now(),driverId:"",driverName:"",acceptedAt:0,code:""});
+  b.set(fs.doc("deliveryPrivate/"+ref.id),{name:n,phone:ph,address:ad});
+  b.commit().then(function(){tab="new";lastH="";renderStaff()}).catch(function(){$("n_err").textContent="Could not save. Try again."})}
+ else if(a==="adddrv"){
+  var nm=$("d_name").value.trim(),em=$("d_email").value.trim().toLowerCase(),pn=$("d_phone").value.trim();
+  if(!nm||em.indexOf("@")<1){$("d_err").textContent="Enter a name and a valid email.";return}
+  fs.doc("drivers/"+em).set({name:nm,phone:pn,active:true}).catch(function(){$("d_err").textContent="Could not save."})}
+ else if(a==="rmdrv"){if(confirm("Remove this driver?"))fs.doc("drivers/"+id).delete()}
+};
+</script>
+</body>
+</html>
